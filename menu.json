@@ -1,0 +1,187 @@
+{
+  "restaurant": {
+    "name": "Family Time Berat",
+    "tagline_en": "Where every meal becomes a memory",
+    "tagline_sq": "Aty ku çdo vakt bëhet kujtim",
+    "phone": "069 73 13 131",
+    "whatsapp": "+355697313131",
+    "address_en": "Rruga Antipatrea, Berat, Albania",
+    "address_sq": "Rruga Antipatrea, Berat, Shqipëri",
+    "hours_en": "Every day · 10:00 – 23:00",
+    "hours_sq": "Çdo ditë · 10:00 – 23:00",
+    "mapsUrl": "https://maps.app.goo.gl/pwQy4R2UGmTRodav9"
+  },
+  "categories": [
+    {
+      "id": "antipasta",
+      "title": { "en": "Antipasta", "sq": "Antipasta" },
+      "image": "Gemini_Generated_Image_tgl2hktgl2hktgl2.png",
+      "items": [
+        { "id": "brusketa",        "name": { "en": "Bruschetta Mix",            "sq": "Brusketa Mix" },            "desc": { "en": "Assorted bruschetta with tomato, olive & cheese toppings.", "sq": "Brusketa të përziera me domate, ullinj e djathë." }, "price": 200 },
+        { "id": "djathe-furre",    "name": { "en": "Baked Cheese",              "sq": "Djathë Furre" },            "desc": { "en": "Local white cheese baked golden with herbs.", "sq": "Djathë i bardhë lokal i pjekur me erëza." }, "price": 350 },
+        { "id": "djathe-dhie",     "name": { "en": "Goat Cheese",               "sq": "Djathë Dhie" },             "desc": { "en": "Aged goat cheese, served with bread.", "sq": "Djathë dhie i vjetëruar, servirur me bukë." }, "price": 400 },
+        { "id": "kackavall",       "name": { "en": "Kashkaval Cheese",          "sq": "Djathë Kaçkavall" },                                                                                                                                   "price": 300 },
+        { "id": "salce-kosi",      "name": { "en": "Yogurt Sauce",              "sq": "Salcë Kosi" },              "desc": { "en": "Creamy yogurt sauce with garlic & cucumber.", "sq": "Salcë kosi me hudhër dhe kastravec." }, "price": 250 },
+        { "id": "fergese",         "name": { "en": "Fërgesë",                   "sq": "Fërgesë" },                 "desc": { "en": "Traditional Albanian peppers, tomato & cheese stew.", "sq": "Speca, domate dhe djathë — pjata tradicionale." }, "price": 400, "special": true },
+        { "id": "buke-ajke",       "name": { "en": "Cornbread with Fresh Cream","sq": "Bukë Misri me Ajkë" },      "desc": { "en": "Warm cornbread with mountain cream.", "sq": "Bukë misri e ngrohtë me ajkë mali." }, "price": 300 },
+        { "id": "ullinj",          "name": { "en": "Olives",                    "sq": "Ullinj" },                                                                                                                                             "price": 200 },
+        { "id": "patate",          "name": { "en": "French Fries",              "sq": "Patate të Skuqura" },                                                                                                                                  "price": 300 },
+        { "id": "proshute-mix",    "name": { "en": "Cheese & Prosciutto Mix",   "sq": "Djathë & Proshutë Mix" },   "desc": { "en": "Board of Albanian cured meats and cheeses.", "sq": "Tabaka me mishra të tharë dhe djathëra." }, "price": 1000, "special": true },
+        { "id": "qofte-salce",     "name": { "en": "Meatballs in Sauce",        "sq": "Qofte me Salcë" },                                                                                                                                    "price": 400 },
+        { "id": "turshi",          "name": { "en": "Pickles",                   "sq": "Turshi" },                                                                                                                                            "price": 200 }
+      ]
+    },
+    {
+      "id": "sallata",
+      "title": { "en": "Salads", "sq": "Sallata" },
+      "image": "Gemini_Generated_Image_rojowxrojowxrojo.png",
+      "items": [
+        { "id": "s-jeshile",    "name": { "en": "Green Salad",      "sq": "Sallatë Jeshile" },                                                                                                                           "price": 300 },
+        { "id": "s-rukola",     "name": { "en": "Arugula Salad",    "sq": "Sallatë Rukola" },    "desc": { "en": "Arugula, parmesan & cherry tomato.", "sq": "Rukola, parmixhan, domate qershi." }, "price": 450 },
+        { "id": "s-cezar",      "name": { "en": "Caesar Salad",     "sq": "Sallatë Cezar" },                                                                                                                             "price": 500 },
+        { "id": "s-shef",       "name": { "en": "Chef's Salad",     "sq": "Sallatë Shef" },      "desc": { "en": "House salad with prosciutto, egg & cheese.", "sq": "Sallatë me proshutë, vezë dhe djathë." }, "price": 600 },
+        { "id": "s-greke",      "name": { "en": "Greek Salad",      "sq": "Sallatë Greke" },                                                                                                                             "price": 350 },
+        { "id": "s-deti",       "name": { "en": "Seafood Salad",    "sq": "Sallatë Fruta Deti" },"desc": { "en": "Mixed seafood, lemon & herbs.", "sq": "Fruta deti të përziera me limon dhe erëza." }, "price": 900, "special": true },
+        { "id": "perime-zgare", "name": { "en": "Grilled Vegetables","sq": "Perime Zgarë" },                                                                                                                             "price": 500 }
+      ]
+    },
+    {
+      "id": "mains",
+      "title": { "en": "Main Courses", "sq": "Kryesoret" },
+      "image": "Gemini_Generated_Image_f4orz7f4orz7f4or.png",
+      "items": [
+        { "id": "mish-mix",        "name": { "en": "Mixed Grill (1 person)",         "sq": "Mish Mix (1 person)" },          "desc": { "en": "Our signature grilled platter — a little of everything.", "sq": "Pjata jonë e zgarës — pak nga çdo gjë." }, "price": 1500, "special": true },
+        { "id": "brinje-vici",     "name": { "en": "Oven-Baked Beef Ribs",           "sq": "Brinjë Vici në Furrë" },         "desc": { "en": "Slow-roasted until falling off the bone.", "sq": "Pjekur ngadalë derisa shkëputet nga kocka." }, "price": 1400 },
+        { "id": "mish-keci",       "name": { "en": "Goat Meat (1 kg)",               "sq": "Mish Keci (1 kg)" },             "desc": { "en": "Whole portion, locally raised.", "sq": "Porcion i plotë, nga rritja lokale." }, "price": 3200 },
+        { "id": "mish-qingji-1kg", "name": { "en": "Lamb (1 kg)",                    "sq": "Mish Qingji (1 kg)" },                                                                                                                                    "price": 3000 },
+        { "id": "mish-qingji-400", "name": { "en": "Lamb (400 g)",                   "sq": "Mish Qingji (400 g)" },                                                                                                                                   "price": 1400 },
+        { "id": "fileto-vici",     "name": { "en": "Veal Fillet",                    "sq": "Fileto Vici" },                                                                                                                                            "price": 1400 },
+        { "id": "fiorentina",      "name": { "en": "Fiorentina Steak",               "sq": "Fiorentina" },                   "desc": { "en": "Classic Tuscan-style bone-in steak.", "sq": "Biftek klasik toskan me kockë." }, "price": 1400, "special": true },
+        { "id": "biftek-vici",     "name": { "en": "Beef Steak",                     "sq": "Biftek Vici" },                                                                                                                                           "price": 900 },
+        { "id": "fileto-pule",     "name": { "en": "Chicken Fillet",                 "sq": "Fileto Pule" },                                                                                                                                           "price": 650 },
+        { "id": "paidhaqe",        "name": { "en": "Pork Ribs",                      "sq": "Paidhaqe Gici" },                                                                                                                                         "price": 700 },
+        { "id": "berxolle",        "name": { "en": "Pork Chop",                      "sq": "Bërxollë Gici" },                                                                                                                                         "price": 700 },
+        { "id": "qofte-shefi",     "name": { "en": "Chef's Meatballs",               "sq": "Qofte Shefi" },                                                                                                                                           "price": 250 },
+        { "id": "biftek-vienez",   "name": { "en": "Viennese Schnitzel (1 pc)",      "sq": "Biftek Vienez (1 copë)" },                                                                                                                               "price": 700 },
+        { "id": "zog-fshati",      "name": { "en": "Village Chicken",                "sq": "Zog Fshati" },                   "desc": { "en": "Free-range, slow-cooked.", "sq": "Pulë fshati e gatuar ngadalë." }, "price": 1800 },
+        { "id": "kapoch-deti",     "name": { "en": "Turkey (pre-order)",              "sq": "Kapoç Deti (me porosi)" },       "desc": { "en": "Per portion · please call ahead.", "sq": "Për racion · ju lutemi na telefononi." }, "price": 1500 }
+      ]
+    },
+    {
+      "id": "pizza",
+      "title": { "en": "Pizza", "sq": "Pica" },
+      "image": "Gemini_Generated_Image_art2uart2uart2ua.png",
+      "items": [
+        { "id": "p-margherita",      "name": { "en": "Margherita",              "sq": "Margarita" },          "desc": { "en": "Tomato sauce, mozzarella.", "sq": "Salcë domate, djathë." }, "price": 500 },
+        { "id": "p-proshute",        "name": { "en": "Prosciutto",              "sq": "Proshutë" },           "desc": { "en": "Sauce, cheese, prosciutto.", "sq": "Salcë, djathë, proshutë." }, "price": 550 },
+        { "id": "p-proshute-sallam", "name": { "en": "Prosciutto & Salami",    "sq": "Proshutë, Sallam" },                                                                                     "price": 550 },
+        { "id": "p-proshute-kerp",   "name": { "en": "Prosciutto & Mushrooms", "sq": "Proshutë, Kërpudha" },                                                                                   "price": 550 },
+        { "id": "p-sallam",          "name": { "en": "Salami",                 "sq": "Sallam" },                                                                                               "price": 550 },
+        { "id": "p-sallam-kerp",     "name": { "en": "Salami & Mushrooms",     "sq": "Sallam, Kërpudha" },                                                                                     "price": 550 },
+        { "id": "p-kerpudha",        "name": { "en": "Mushrooms",              "sq": "Kërpudha" },                                                                                             "price": 550 },
+        { "id": "p-ton",             "name": { "en": "Tuna",                   "sq": "Ton" },                "desc": { "en": "Sauce, cheese, tuna, onion, capers.", "sq": "Salcë, djathë, ton, qepë, kapers." }, "price": 600 },
+        { "id": "p-ton-kerp",        "name": { "en": "Tuna & Mushrooms",       "sq": "Ton, Kërpudha" },                                                                                        "price": 650 },
+        { "id": "p-vegjetariane",    "name": { "en": "Vegetarian",             "sq": "Vegjetariane" },       "desc": { "en": "Mushrooms, tomato, peppers, olives.", "sq": "Kërpudha, domate, speca, ullinj." }, "price": 500 },
+        { "id": "p-kapricoza",       "name": { "en": "Capricciosa",            "sq": "Kapricoza" },          "desc": { "en": "Mushrooms, prosciutto, salami, olives.", "sq": "Kërpudha, proshutë, sallam, ullinj." }, "price": 600 },
+        { "id": "p-4stinet",         "name": { "en": "Four Seasons",           "sq": "4 Stinët" },           "desc": { "en": "Prosciutto, salami, mushrooms, olives, tuna.", "sq": "Proshutë, sallam, kërpudha, ullinj, ton." }, "price": 600 },
+        { "id": "p-4djathera",       "name": { "en": "Four Cheeses",           "sq": "4 Djatherat" },                                                                                          "price": 600 },
+        { "id": "p-diavola",         "name": { "en": "Diavola",                "sq": "Diavola" },            "desc": { "en": "Spicy salami.", "sq": "Sallam pikant." }, "price": 600 },
+        { "id": "p-rusti",           "name": { "en": "Rustic Chicken",         "sq": "Rusti Kana" },         "desc": { "en": "Prosciutto, peppers, mixed cheeses.", "sq": "Proshutë, speca, djathëra mikse." }, "price": 600 },
+        { "id": "p-mikse",           "name": { "en": "Mixed",                  "sq": "Mikse" },              "desc": { "en": "Prosciutto, salami, peppers, onion, tuna.", "sq": "Proshutë, sallam, speca, qepë, ton." }, "price": 600 },
+        { "id": "p-mikse-fam",       "name": { "en": "Mixed · Family Size",    "sq": "Mikse Familjare" },                                                                                      "price": 900 },
+        { "id": "p-ft",              "name": { "en": "Family Time",            "sq": "Family Time" },        "desc": { "en": "Our signature pie.", "sq": "Pica e shtëpisë." }, "price": 650, "special": true },
+        { "id": "p-ft-fam",          "name": { "en": "Family Time · Family Size","sq": "Family Time Familjare" },                                                                              "price": 1000, "special": true },
+        { "id": "p-familjare",       "name": { "en": "House Family Size",      "sq": "Familjare" },                                                                                            "price": 900 }
+      ]
+    },
+    {
+      "id": "seafood-anti",
+      "title": { "en": "Seafood · Starters", "sq": "Antipasta Deti" },
+      "image": "Gemini_Generated_Image_xkun7gxkun7gxkun.png",
+      "items": [
+        { "id": "mix-zgare",   "name": { "en": "Grill Mix",           "sq": "Mix Zgarë" },          "price": 1000 },
+        { "id": "friture-mix", "name": { "en": "Mixed Fried Platter", "sq": "Frituriere Mix" },     "price": 1000 },
+        { "id": "k-zgare",     "name": { "en": "Grilled Shrimp",      "sq": "Karkalec Zgarë" },     "price": 1000 },
+        { "id": "k-friture",   "name": { "en": "Fried Shrimp",        "sq": "Karkalec Friturë" },   "price": 1000 },
+        { "id": "k-pana",      "name": { "en": "Shrimp in Pan",       "sq": "Karkaleca Pana" },     "price": 700 },
+        { "id": "k-salce",     "name": { "en": "Shrimp in Sauce",     "sq": "Karkaleca në Salcë" }, "price": 700 },
+        { "id": "k-kripe",     "name": { "en": "Shrimp in Salt",      "sq": "Karkaleca në Kripë" }, "price": 700 },
+        { "id": "okt-tave",    "name": { "en": "Octopus Stew",        "sq": "Oktapod Tavë" },       "price": 1000 },
+        { "id": "okt-zgare",   "name": { "en": "Grilled Octopus",     "sq": "Oktapod Zgarë" },      "price": 1000 },
+        { "id": "kal-friture", "name": { "en": "Fried Squid",         "sq": "Kallamar Friturë" },   "price": 1000 },
+        { "id": "kal-salce",   "name": { "en": "Squid in Sauce",      "sq": "Kallamare me Salcë" }, "price": 1000 }
+      ]
+    },
+    {
+      "id": "krudo",
+      "title": { "en": "Crudo · Raw", "sq": "Krudo" },
+      "image": "Gemini_Generated_Image_gqyl7sgqyl7sgqyl.png",
+      "items": [
+        { "id": "kr-tiger",  "name": { "en": "Tiger Shrimp (100 g)",    "sq": "Karkalec Tiger (100 g)" },                                                                                                                        "price": 700 },
+        { "id": "kr-viola",  "name": { "en": "Viola Shrimp (100 g)",    "sq": "Karkalec Viola (100 g)" },                                                                                                                        "price": 800 },
+        { "id": "kr-okt",    "name": { "en": "Octopus Carpaccio",       "sq": "Karpaço Oktapodi" },                                                                                                                              "price": 900 },
+        { "id": "kr-levrek", "name": { "en": "Sea Bass Carpaccio",      "sq": "Karpaço Levreku" },                                                                                                                               "price": 1200 },
+        { "id": "kr-tartar", "name": { "en": "Salmon Tartare",          "sq": "Tartar Salmoni" },                                                                                                                                "price": 900 },
+        { "id": "kr-acuge",  "name": { "en": "Anchovy",                 "sq": "Açuge" },                                                                                                                                         "price": 400 },
+        { "id": "kr-mix-2",  "name": { "en": "Crudo Mix · 2 persons",  "sq": "Krudo Mix · 2 persona" },  "desc": { "en": "Chef-selected raw seafood platter.", "sq": "Pjata me fruta deti të papjekura, zgjedhur nga shefi." }, "price": 1400, "special": true },
+        { "id": "kr-mix-4",  "name": { "en": "Crudo Mix · 4 persons",  "sq": "Krudo Mix · 4 persona" },                                                                                                                         "price": 2800, "special": true }
+      ]
+    },
+    {
+      "id": "pasta-deti",
+      "title": { "en": "Seafood Pasta & Risotto", "sq": "Pasta & Rizoto Deti" },
+      "image": "Gemini_Generated_Image_x7xxcjx7xxcjx7xx.png",
+      "items": [
+        { "id": "supe-peshku",  "name": { "en": "Fish Soup",                        "sq": "Supë Peshku" },                "price": 300 },
+        { "id": "paccheri-deti","name": { "en": "Paccheri with Seafood",            "sq": "Paccheri me Fruta Deti" },     "price": 700 },
+        { "id": "paccheri-k",   "name": { "en": "Paccheri with Shrimp",             "sq": "Paccheri Karkalec" },          "price": 700 },
+        { "id": "tag-deti",     "name": { "en": "Tagliatelle with Seafood",         "sq": "Tagliatelle Fruta Deti" },     "price": 700 },
+        { "id": "rav-salmon",   "name": { "en": "Salmon Ravioli",                   "sq": "Ravioli Salmon" },             "price": 700 },
+        { "id": "lin-deti",     "name": { "en": "Linguine with Seafood",            "sq": "Linguini Fruta Deti" },        "price": 600 },
+        { "id": "lin-kk",       "name": { "en": "Linguine · Shrimp & Zucchini",    "sq": "Linguini Karkalec-Kungull" },  "price": 600 },
+        { "id": "riz-deti",     "name": { "en": "Seafood Risotto",                  "sq": "Rizoto Fruta Deti" },          "price": 600 },
+        { "id": "riz-k",        "name": { "en": "Shrimp Risotto",                   "sq": "Rizoto Karkaleca" },           "price": 600 },
+        { "id": "pene-pana",    "name": { "en": "Penne with Cream & Prosciutto",   "sq": "Pene Pana Proshutë" },         "price": 500 }
+      ]
+    },
+    {
+      "id": "peshk",
+      "title": { "en": "Fish", "sq": "Peshk" },
+      "image": "Gemini_Generated_Image_dtws50dtws50dtws.png",
+      "items": [
+        { "id": "f-ton",        "name": { "en": "Tuna Fillet",              "sq": "Fileto Ton" },                                                                                                                          "price": 1200 },
+        { "id": "f-salmon",     "name": { "en": "Salmon Fillet",            "sq": "Fileto Salmon" },                                                                                                                       "price": 900 },
+        { "id": "f-levrek-1kg", "name": { "en": "Oven-Baked Sea Bass (1 kg)","sq": "Levrek në Furrë (1 kg)" },  "desc": { "en": "For sharing — baked with herbs & lemon.", "sq": "Për të ndarë — pjekur me erëza dhe limon." }, "price": 2500, "special": true },
+        { "id": "f-levrek-400", "name": { "en": "Sea Bass (400 g)",         "sq": "Levrek (400 g)" },                                                                                                                     "price": 800 },
+        { "id": "f-koce",       "name": { "en": "Gilt-Head Bream (500 g)",  "sq": "Koçe (500 g)" },                                                                                                                       "price": 800 },
+        { "id": "f-merluc",     "name": { "en": "Hake",                     "sq": "Merluc" },                                                                                                                             "price": 900 },
+        { "id": "f-barbun",     "name": { "en": "Red Mullet",               "sq": "Barbun" },                                                                                                                             "price": 900 },
+        { "id": "f-gjuze",      "name": { "en": "Sole",                     "sq": "Gjuzë" },                                                                                                                              "price": 1100 },
+        { "id": "f-sardele",    "name": { "en": "Sardines",                 "sq": "Sardele" },                                                                                                                            "price": 400 }
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": { "en": "Drinks & Bar", "sq": "Pije" },
+      "image": "Gemini_Generated_Image_nemflsnemflsnemf.png",
+      "items": [
+        { "id": "d-ekspres",   "name": { "en": "Espresso",           "sq": "Ekspres" },          "price": 80 },
+        { "id": "d-uje",       "name": { "en": "Water",              "sq": "Ujë" },              "price": 70 },
+        { "id": "d-freskuese", "name": { "en": "Soft Drinks",        "sq": "Freskuese" },        "price": 200 },
+        { "id": "d-milk",      "name": { "en": "Milkshake",          "sq": "Milkshake" },        "price": 300 },
+        { "id": "d-fredo",     "name": { "en": "Freddo Cappuccino",  "sq": "Fredo Kapuçino" },   "price": 150 },
+        { "id": "d-b52",       "name": { "en": "B-52",               "sq": "B-52" },             "price": 200 },
+        { "id": "d-redbull",   "name": { "en": "Red Bull",           "sq": "Red Bull" },         "price": 330 },
+        { "id": "d-heineken",  "name": { "en": "Heineken",           "sq": "Heineken" },         "price": 300 },
+        { "id": "d-corona",    "name": { "en": "Corona",             "sq": "Corona" },           "price": 400 },
+        { "id": "d-elbar",     "name": { "en": "Elbar",              "sq": "Elbar" },            "price": 200 },
+        { "id": "d-peroni",    "name": { "en": "Peroni",             "sq": "Peroni" },           "price": 230 },
+        { "id": "d-paulaner",  "name": { "en": "Paulaner",           "sq": "Paulaner" },         "price": 400 },
+        { "id": "d-aperol",    "name": { "en": "Aperol Spritz",      "sq": "Aperol Spritz" },    "price": 500 },
+        { "id": "d-gin",       "name": { "en": "Gin Tonic",          "sq": "Gin Tonic" },        "price": 500 },
+        { "id": "d-vodka",     "name": { "en": "Vodka Red Bull",     "sq": "Vodka Red Bull" },   "price": 500 },
+        { "id": "d-mojito",    "name": { "en": "Mojito",             "sq": "Mojito" },           "price": 500 }
+      ]
+    }
+  ]
+}

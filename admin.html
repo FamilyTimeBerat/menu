@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Family Time Berat</title>
+<style>
+:root {
+  --g:   #0d3d26;
+  --gd:  #061e12;
+  --gm:  #144f31;
+  --au:  #c9943a;
+  --al:  #e6b558;
+  --cr:  #faf8f3;
+  --c2:  #f0ebe0;
+  --ink: #1c1c19;
+  --mt:  #8a857c;
+  --br:  #d9d4c9;
+  --red: #c0392b;
+  --redbg: #fdf0ee;
+  --ok:  #1a7a46;
+  --okbg:#edf7f1;
+  --r:   10px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px}
+body{font-family:'Inter',system-ui,sans-serif;background:#f4f2ed;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:0;padding:0}
+input,select,textarea{font-family:inherit;font-size:.9rem}
+strong{font-weight:600}
+
+/* ── LOGIN ── */
+#loginScreen{position:fixed;inset:0;background:var(--gd);display:flex;align-items:center;justify-content:center;z-index:100}
+#loginScreen.gone{display:none}
+.login-box{background:#fff;border-radius:16px;padding:48px 44px;max-width:380px;width:90%;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.35)}
+.login-logo{font-size:1.5rem;font-weight:700;color:var(--g);margin-bottom:4px}
+.login-sub{font-size:.8rem;color:var(--mt);margin-bottom:32px;letter-spacing:.5px}
+.login-box input{width:100%;padding:12px 16px;border:1.5px solid var(--br);border-radius:8px;font-size:.95rem;outline:0;transition:border .2s}
+.login-box input:focus{border-color:var(--g)}
+.login-box button{margin-top:14px;width:100%;padding:13px;background:var(--g);color:#fff;border-radius:8px;font-size:.9rem;font-weight:600;letter-spacing:.5px;transition:background .2s}
+.login-box button:hover{background:var(--gm)}
+.login-err{color:var(--red);font-size:.8rem;margin-top:10px;min-height:20px}
+
+/* ── TOPBAR ── */
+.adm-top{background:#fff;border-bottom:1px solid var(--br);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:0;z-index:50;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.adm-brand{font-size:1rem;font-weight:700;color:var(--g);display:flex;align-items:center;gap:10px}
+.adm-brand span{font-weight:400;color:var(--mt);font-size:.85rem}
+.top-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:.82rem;font-weight:600;letter-spacing:.3px;transition:all .2s;white-space:nowrap}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.btn-save{background:var(--g);color:#fff}
+.btn-save:hover{background:var(--gm)}
+.btn-export{background:var(--c2);color:var(--g);border:1.5px solid var(--br)}
+.btn-export:hover{background:#e6dfd0}
+.btn-gh{background:#24292e;color:#fff}
+.btn-gh:hover{background:#1a1e21}
+.btn-danger{background:var(--redbg);color:var(--red);border:1.5px solid #f0ccc9}
+.btn-danger:hover{background:#f8d7d3}
+.btn-add{background:var(--g);color:#fff;font-size:.78rem;padding:7px 14px}
+.btn-add:hover{background:var(--gm)}
+.btn-sm{padding:6px 12px;font-size:.76rem;border-radius:6px}
+.btn-del{background:var(--redbg);color:var(--red);border:1px solid #f0ccc9}
+.btn-del:hover{background:#f8d7d3}
+.btn-edit{background:#eef4ff;color:#2563eb;border:1px solid #c7d9f8}
+.btn-edit:hover{background:#dbeafe}
+
+/* ── MAIN ── */
+.adm-main{max-width:1100px;margin:0 auto;padding:32px 24px}
+
+/* ── NOTICE ── */
+.notice{background:#fffbee;border:1px solid #f0d688;border-radius:10px;padding:14px 18px;font-size:.82rem;color:#7a5c0a;margin-bottom:28px;line-height:1.6}
+.notice strong{color:#5a4008}
+
+/* ── SECTION HEADER ── */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px}
+.sec-hd h2{font-size:1.1rem;font-weight:700;color:var(--ink)}
+
+/* ── CATEGORY CARDS ── */
+.cat-list{display:flex;flex-direction:column;gap:10px}
+.cat-card{background:#fff;border-radius:var(--r);border:1px solid var(--br);overflow:hidden}
+.cat-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;transition:background .15s;user-select:none}
+.cat-header:hover{background:#f9f7f4}
+.cat-toggle{width:22px;height:22px;border-radius:5px;background:var(--cr);border:1px solid var(--br);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
+.cat-toggle svg{width:12px;height:12px;stroke:var(--mt);stroke-width:2;fill:none;transition:transform .25s}
+.cat-card.open .cat-toggle svg{transform:rotate(180deg)}
+.cat-num{font-size:.7rem;font-weight:700;color:var(--au);letter-spacing:1px;min-width:28px}
+.cat-name{font-weight:600;font-size:.95rem;flex:1}
+.cat-count{font-size:.75rem;color:var(--mt);background:var(--cr);padding:3px 9px;border-radius:100px;border:1px solid var(--br)}
+.cat-actions{display:flex;gap:6px;margin-left:auto}
+.cat-body{display:none;border-top:1px solid var(--br);padding:18px}
+.cat-card.open .cat-body{display:block}
+
+/* ── CAT META ── */
+.cat-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--br)}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:.72rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--mt)}
+.form-group input,.form-group select{padding:9px 12px;border:1.5px solid var(--br);border-radius:7px;outline:0;transition:border .2s;background:#fff}
+.form-group input:focus,.form-group select:focus{border-color:var(--g)}
+.form-group.full{grid-column:span 2}
+
+/* ── ITEMS TABLE ── */
+.items-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.items-table th{text-align:left;font-size:.68rem;letter-spacing:.8px;text-transform:uppercase;color:var(--mt);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--br);background:var(--cr)}
+.items-table td{padding:9px 10px;border-bottom:1px solid #eeebe4;vertical-align:middle}
+.items-table tr:last-child td{border-bottom:0}
+.items-table tr:hover td{background:#faf8f3}
+.special-tag{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--au);border:1px solid var(--au);padding:1px 6px;border-radius:100px;margin-left:6px}
+.td-actions{display:flex;gap:6px;justify-content:flex-end}
+.add-item-row{margin-top:14px}
+
+/* ── ADD ITEM FORM ── */
+.add-form{background:var(--cr);border:1.5px dashed var(--br);border-radius:8px;padding:16px;display:none}
+.add-form.open{display:block}
+.add-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.add-form-grid .full{grid-column:span 2}
+.add-form-row{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.add-form-row label{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink);font-weight:500}
+.add-form-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--au)}
+
+/* ── MODAL ── */
+.modal{position:fixed;inset:0;background:rgba(6,30,18,.6);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal-box{background:#fff;border-radius:14px;padding:32px;max-width:520px;width:100%;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.modal-box h3{font-size:1.1rem;font-weight:700;margin-bottom:20px}
+.mform-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.mform-grid .full{grid-column:span 2}
+.mform-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.btn-cancel{background:var(--cr);color:var(--mt);border:1.5px solid var(--br)}
+.btn-cancel:hover{background:#e8e3da}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;z-index:500;display:flex;flex-direction:column;gap:8px}
+.toast-item{padding:12px 18px;border-radius:8px;font-size:.82rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.15);animation:tIn .3s ease;min-width:220px}
+.toast-item.ok{background:var(--okbg);color:var(--ok);border:1px solid #b8e8cc}
+.toast-item.err{background:var(--redbg);color:var(--red);border:1px solid #f0ccc9}
+@keyframes tIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+
+/* ── GitHub modal ── */
+.gh-note{font-size:.78rem;color:var(--mt);line-height:1.6;margin-top:8px}
+
+/* ── Responsive ── */
+@media(max-width:600px){
+  .adm-top{padding:0 16px}
+  .top-actions .btn span{display:none}
+  .cat-meta{grid-template-columns:1fr}
+  .cat-meta .full{grid-column:span 1}
+  .add-form-grid{grid-template-columns:1fr}
+  .add-form-grid .full{grid-column:span 1}
+  .mform-grid{grid-template-columns:1fr}
+  .mform-grid .full{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Family Time Berat</div>
+    <div class="login-sub">ADMIN PANEL</div>
+    <input type="password" id="pwInput" placeholder="Enter password" autocomplete="current-password">
+    <button id="pwBtn">Sign In</button>
+    <div class="login-err" id="pwErr"></div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<header class="adm-top">
+  <div class="adm-brand">
+    Family Time <span>Admin</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-export" id="btnExport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Export JSON</span>
+    </button>
+    <button class="btn btn-gh" id="btnGH">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.57v-2c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.68.83.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      <span>Push to GitHub</span>
+    </button>
+    <a href="index.html" class="btn btn-export" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <span>View Site</span>
+    </a>
+  </div>
+</header>
+
+<main class="adm-main">
+  <div class="notice">
+    <strong>How changes are saved:</strong> Edit freely — your changes are saved in this browser automatically.
+    Click <strong>Export JSON</strong> to download <code>menu.json</code> and replace the file in your GitHub repo,
+    or use <strong>Push to GitHub</strong> to publish instantly (requires a GitHub Personal Access Token).
+  </div>
+
+  <div class="sec-hd">
+    <h2>Menu Categories</h2>
+    <button class="btn btn-add" id="btnAddCat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Category
+    </button>
+  </div>
+
+  <div class="cat-list" id="catList"></div>
+</main>
+
+<!-- MODAL: Edit item -->
+<div class="modal" id="itemModal">
+  <div class="modal-box">
+    <h3 id="itemModalTitle">Edit Item</h3>
+    <div class="mform-grid">
+      <div class="form-group">
+        <label>Name (English)</label>
+        <input type="text" id="mi-name-en" placeholder="e.g. Bruschetta Mix">
+      </div>
+      <div class="form-group">
+        <label>Name (Albanian)</label>
+        <input type="text" id="mi-name-sq" placeholder="e.g. Brusketa Mix">
+      </div>
+      <div class="form-group">
+        <label>Description (English)</label>
+        <input type="text" id="mi-desc-en" placeholder="Short description...">
+      </div>
+      <div class="form-group">
+        <label>Description (Albanian)</label>
+        <input type="text" id="mi-desc-sq" placeholder="Përshkrim i shkurtër...">
+      </div>
+      <div class="form-group">
+        <label>Price (ALL)</label>
+        <input type="number" id="mi-price" placeholder="e.g. 500" min="0">
+      </div>
+      <div class="form-group">
+        <label>Item ID</label>
+        <input type="text" id="mi-id" placeholder="e.g. bruschetta-mix">
+      </div>
+      <div class="form-group full" style="flex-direction:row;align-items:center;gap:10px">
+        <input type="checkbox" id="mi-special" style="width:16px;height:16px;accent-color:var(--au)">
+        <label for="mi-special" style="font-size:.88rem;color:var(--ink);font-weight:500;text-transform:none;letter-spacing:0">Mark as Chef's Pick (special)</label>
+      </div>
+    </div>
+    <div class="mform-actions">
+      <button class="btn btn-cancel" id="itemModalCancel">Cancel</button>
+      <button class="btn btn-save" id="itemModalSave">Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Edit category -->
+<div class="modal" id="catModal">
+  <div class="modal-box">
+    <h3 id="catModalTitle">Add Category</h3>
+    <div class="mform-grid">
+      <div class="form-group">
+        <label>Name (English)</label>
+        <input type="text" id="mc-name-en" placeholder="e.g. Salads">
+      </div>
+      <div class="form-group">
+        <label>Name (Albanian)</label>
+        <input type="text" id="mc-name-sq" placeholder="e.g. Sallata">
+      </div>
+      <div class="form-group full">
+        <label>Category ID (no spaces)</label>
+        <input type="text" id="mc-id" placeholder="e.g. salads">
+      </div>
+      <div class="form-group full">
+        <label>Banner Image Path</label>
+        <input type="text" id="mc-img" placeholder="e.g. Gemini_Generated_Image_xxx.png">
+      </div>
+    </div>
+    <div class="mform-actions">
+      <button class="btn btn-cancel" id="catModalCancel">Cancel</button>
+      <button class="btn btn-save" id="catModalSave">Save Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: GitHub push -->
+<div class="modal" id="ghModal">
+  <div class="modal-box">
+    <h3>Push to GitHub</h3>
+    <div class="mform-grid">
+      <div class="form-group">
+        <label>GitHub Username</label>
+        <input type="text" id="gh-user" placeholder="e.g. octocat">
+      </div>
+      <div class="form-group">
+        <label>Repository Name</label>
+        <input type="text" id="gh-repo" placeholder="e.g. menu-site">
+      </div>
+      <div class="form-group">
+        <label>Branch</label>
+        <input type="text" id="gh-branch" placeholder="main" value="main">
+      </div>
+      <div class="form-group">
+        <label>File Path</label>
+        <input type="text" id="gh-path" placeholder="menu.json" value="menu.json">
+      </div>
+      <div class="form-group full">
+        <label>Personal Access Token</label>
+        <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxxxxxx">
+      </div>
+    </div>
+    <p class="gh-note">Create a token at GitHub → Settings → Developer Settings → Personal Access Tokens → Fine-grained tokens. Grant <strong>Contents: Read & Write</strong> for this repo.</p>
+    <div class="mform-actions">
+      <button class="btn btn-cancel" id="ghModalCancel">Cancel</button>
+      <button class="btn btn-gh" id="ghModalPush">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+        Push to GitHub
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastArea"></div>
+
+<script>
+// ── Password ──
+const ADMIN_PW = 'ft2024'; // Change this password before deploying!
+
+document.getElementById('pwBtn').addEventListener('click', tryLogin);
+document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+
+function tryLogin() {
+  const v = document.getElementById('pwInput').value;
+  if (v === ADMIN_PW) {
+    document.getElementById('loginScreen').classList.add('gone');
+    init();
+  } else {
+    document.getElementById('pwErr').textContent = 'Incorrect password.';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+// ── State ──
+let MENU = [];
+let editTarget = null; // {type:'item'|'cat', catIdx, itemIdx?}
+
+const STORAGE_KEY = 'ft-admin-menu';
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(MENU));
+}
+
+function load() {
+  const s = localStorage.getItem(STORAGE_KEY);
+  if (s) { try { MENU = JSON.parse(s); return; } catch {} }
+  // Fetch from menu.json
+  fetch('menu.json?v=' + Date.now())
+    .then(r => r.json())
+    .then(d => { MENU = d.categories || d; save(); render(); })
+    .catch(() => { MENU = []; render(); });
+}
+
+// ── Init ──
+function init() {
+  load();
+  render();
+  setupModals();
+  document.getElementById('btnAddCat').addEventListener('click', () => openCatModal());
+  document.getElementById('btnExport').addEventListener('click', exportJSON);
+  document.getElementById('btnGH').addEventListener('click', () => document.getElementById('ghModal').classList.add('on'));
+}
+
+// ── Render ──
+function render() {
+  const list = document.getElementById('catList');
+  if (!MENU.length) {
+    list.innerHTML = '<div style="text-align:center;color:var(--mt);padding:48px">No categories yet. Add one above.</div>';
+    return;
+  }
+  list.innerHTML = MENU.map((cat, ci) => {
+    const open = cat._open ? 'open' : '';
+    return `
+    <div class="cat-card ${open}" data-ci="${ci}" id="cat-${ci}">
+      <div class="cat-header" data-ci="${ci}">
+        <div class="cat-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <span class="cat-num">${String(ci+1).padStart(2,'0')}</span>
+        <span class="cat-name">${cat.title.en || '(untitled)'}</span>
+        <span class="cat-count">${cat.items.length} item${cat.items.length !== 1 ? 's' : ''}</span>
+        <div class="cat-actions">
+          <button class="btn btn-sm btn-edit" data-act="edit-cat" data-ci="${ci}">Edit</button>
+          <button class="btn btn-sm btn-del" data-act="del-cat" data-ci="${ci}">Delete</button>
+        </div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-meta">
+          <div class="form-group">
+            <label>Name (EN)</label>
+            <input type="text" value="${esc(cat.title.en)}" onchange="MENU[${ci}].title.en=this.value;save()" placeholder="English name">
+          </div>
+          <div class="form-group">
+            <label>Name (SQ)</label>
+            <input type="text" value="${esc(cat.title.sq)}" onchange="MENU[${ci}].title.sq=this.value;save()" placeholder="Albanian name">
+          </div>
+          <div class="form-group full">
+            <label>Banner Image</label>
+            <input type="text" value="${esc(cat.image||'')}" onchange="MENU[${ci}].image=this.value;save()" placeholder="filename.png or URL">
+          </div>
+        </div>
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Name EN / SQ</th>
+              <th>Description</th>
+              <th style="text-align:right">Price</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cat.items.map((it, ii) => `
+            <tr>
+              <td>
+                <strong>${esc(it.name.en)}</strong>${it.special ? '<span class="special-tag">★</span>' : ''}
+                <br><span style="color:var(--mt);font-size:.78rem">${esc(it.name.sq)}</span>
+              </td>
+              <td style="color:var(--mt);font-size:.78rem;max-width:220px">
+                ${it.desc ? esc(it.desc.en||'') : '<em>—</em>'}
+              </td>
+              <td style="text-align:right;font-weight:600;white-space:nowrap">${(it.price||0).toLocaleString()} ALL</td>
+              <td>
+                <div class="td-actions">
+                  <button class="btn btn-sm btn-edit" data-act="edit-item" data-ci="${ci}" data-ii="${ii}">Edit</button>
+                  <button class="btn btn-sm btn-del" data-act="del-item" data-ci="${ci}" data-ii="${ii}">Delete</button>
+                </div>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <div class="add-item-row">
+          <button class="btn btn-add" data-act="show-add-form" data-ci="${ci}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Item
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Event delegation
+  list.querySelectorAll('.cat-header').forEach(h => {
+    h.addEventListener('click', e => {
+      if (e.target.closest('[data-act]')) return;
+      const ci = +h.dataset.ci;
+      MENU[ci]._open = !MENU[ci]._open;
+      h.closest('.cat-card').classList.toggle('open', MENU[ci]._open);
+    });
+  });
+
+  list.querySelectorAll('[data-act]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      const act = el.dataset.act;
+      const ci  = el.dataset.ci !== undefined ? +el.dataset.ci : null;
+      const ii  = el.dataset.ii !== undefined ? +el.dataset.ii : null;
+      if (act === 'edit-cat')       openCatModal(ci);
+      if (act === 'del-cat')        deleteCat(ci);
+      if (act === 'edit-item')      openItemModal(ci, ii);
+      if (act === 'del-item')       deleteItem(ci, ii);
+      if (act === 'show-add-form')  openItemModal(ci, null);
+    });
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Delete ──
+function deleteCat(ci) {
+  if (!confirm(`Delete category "${MENU[ci].title.en}"? This removes all its items.`)) return;
+  MENU.splice(ci, 1);
+  save(); render();
+  toast('Category deleted.', 'ok');
+}
+
+function deleteItem(ci, ii) {
+  const it = MENU[ci].items[ii];
+  if (!confirm(`Delete "${it.name.en}"?`)) return;
+  MENU[ci].items.splice(ii, 1);
+  save(); render();
+  toast('Item deleted.', 'ok');
+}
+
+// ── Item modal ──
+function openItemModal(ci, ii) {
+  editTarget = { type: 'item', ci, ii };
+  const isNew = ii === null;
+  document.getElementById('itemModalTitle').textContent = isNew ? 'Add Item' : 'Edit Item';
+  const it = isNew ? {id:'',name:{en:'',sq:''},desc:{en:'',sq:''},price:0,special:false} : MENU[ci].items[ii];
+  document.getElementById('mi-id').value       = it.id || '';
+  document.getElementById('mi-name-en').value  = it.name?.en || '';
+  document.getElementById('mi-name-sq').value  = it.name?.sq || '';
+  document.getElementById('mi-desc-en').value  = it.desc?.en || '';
+  document.getElementById('mi-desc-sq').value  = it.desc?.sq || '';
+  document.getElementById('mi-price').value    = it.price || '';
+  document.getElementById('mi-special').checked = !!it.special;
+  document.getElementById('itemModal').classList.add('on');
+  document.getElementById('mi-name-en').focus();
+}
+
+function saveItemModal() {
+  const nameEn = document.getElementById('mi-name-en').value.trim();
+  const nameSq = document.getElementById('mi-name-sq').value.trim();
+  const price  = parseInt(document.getElementById('mi-price').value) || 0;
+  let id       = document.getElementById('mi-id').value.trim();
+  if (!nameEn) { alert('English name is required.'); return; }
+  if (!id) id = nameEn.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const descEn = document.getElementById('mi-desc-en').value.trim();
+  const descSq = document.getElementById('mi-desc-sq').value.trim();
+  const item = {
+    id, name: {en: nameEn, sq: nameSq || nameEn}, price, special: document.getElementById('mi-special').checked,
+    ...(descEn || descSq ? {desc:{en:descEn,sq:descSq}} : {})
+  };
+  const {ci, ii} = editTarget;
+  if (ii === null) { MENU[ci].items.push(item); } else { MENU[ci].items[ii] = item; }
+  save(); render();
+  closeItemModal();
+  toast(ii === null ? 'Item added.' : 'Item updated.', 'ok');
+}
+
+function closeItemModal() { document.getElementById('itemModal').classList.remove('on'); }
+
+// ── Category modal ──
+function openCatModal(ci) {
+  editTarget = { type: 'cat', ci: ci !== undefined ? ci : null };
+  const isNew = ci === undefined || ci === null;
+  document.getElementById('catModalTitle').textContent = isNew ? 'Add Category' : 'Edit Category';
+  const cat = isNew ? {id:'',title:{en:'',sq:''},image:''} : MENU[ci];
+  document.getElementById('mc-id').value      = cat.id || '';
+  document.getElementById('mc-name-en').value = cat.title?.en || '';
+  document.getElementById('mc-name-sq').value = cat.title?.sq || '';
+  document.getElementById('mc-img').value     = cat.image || '';
+  document.getElementById('catModal').classList.add('on');
+  document.getElementById('mc-name-en').focus();
+}
+
+function saveCatModal() {
+  const nameEn = document.getElementById('mc-name-en').value.trim();
+  const nameSq = document.getElementById('mc-name-sq').value.trim();
+  let id       = document.getElementById('mc-id').value.trim();
+  if (!nameEn) { alert('English name is required.'); return; }
+  if (!id) id = nameEn.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const img = document.getElementById('mc-img').value.trim();
+  const {ci} = editTarget;
+  if (ci === null) {
+    MENU.push({id, title:{en:nameEn, sq:nameSq||nameEn}, image:img, items:[], _open:true});
+  } else {
+    MENU[ci].id = id;
+    MENU[ci].title = {en:nameEn, sq:nameSq||nameEn};
+    MENU[ci].image = img;
+  }
+  save(); render();
+  closeCatModal();
+  toast(ci === null ? 'Category added.' : 'Category updated.', 'ok');
+}
+
+function closeCatModal() { document.getElementById('catModal').classList.remove('on'); }
+
+// ── Setup modals ──
+function setupModals() {
+  document.getElementById('itemModalSave').addEventListener('click', saveItemModal);
+  document.getElementById('itemModalCancel').addEventListener('click', closeItemModal);
+  document.getElementById('catModalSave').addEventListener('click', saveCatModal);
+  document.getElementById('catModalCancel').addEventListener('click', closeCatModal);
+  document.getElementById('ghModalCancel').addEventListener('click', () => document.getElementById('ghModal').classList.remove('on'));
+  document.getElementById('ghModalPush').addEventListener('click', pushToGitHub);
+
+  // Close on backdrop
+  ['itemModal','catModal','ghModal'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      if (e.target.id === id) document.getElementById(id).classList.remove('on');
+    });
+  });
+
+  // Enter to save
+  ['itemModal','catModal'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (id === 'itemModal') saveItemModal();
+        if (id === 'catModal')  saveCatModal();
+      }
+    });
+  });
+}
+
+// ── Export JSON ──
+function exportJSON() {
+  const data = {
+    restaurant: {
+      name: "Family Time Berat",
+      tagline_en: "Where every meal becomes a memory",
+      tagline_sq: "Aty ku çdo vakt bëhet kujtim",
+      phone: "069 73 13 131",
+      whatsapp: "+355697313131",
+      address_en: "Rruga Antipatrea, Berat, Albania",
+      address_sq: "Rruga Antipatrea, Berat, Shqipëri",
+      hours_en: "Every day · 10:00 – 23:00",
+      hours_sq: "Çdo ditë · 10:00 – 23:00",
+      mapsUrl: "https://maps.app.goo.gl/pwQy4R2UGmTRodav9"
+    },
+    categories: MENU.map(c => {
+      const {_open, ...rest} = c;
+      return rest;
+    })
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = 'menu.json'; a.click();
+  URL.revokeObjectURL(url);
+  toast('menu.json downloaded. Replace the file in your repo and push!', 'ok');
+}
+
+// ── Push to GitHub ──
+async function pushToGitHub() {
+  const user   = document.getElementById('gh-user').value.trim();
+  const repo   = document.getElementById('gh-repo').value.trim();
+  const branch = document.getElementById('gh-branch').value.trim() || 'main';
+  const path   = document.getElementById('gh-path').value.trim() || 'menu.json';
+  const token  = document.getElementById('gh-token').value.trim();
+  if (!user || !repo || !token) { alert('Please fill in username, repo, and token.'); return; }
+
+  // Save GH settings (not the token)
+  localStorage.setItem('ft-gh-user', user);
+  localStorage.setItem('ft-gh-repo', repo);
+  localStorage.setItem('ft-gh-branch', branch);
+  localStorage.setItem('ft-gh-path', path);
+
+  const btn = document.getElementById('ghModalPush');
+  btn.textContent = 'Pushing…'; btn.disabled = true;
+
+  try {
+    // Get current SHA
+    const headers = { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' };
+    const apiBase = `https://api.github.com/repos/${user}/${repo}/contents/${path}`;
+    let sha;
+    try {
+      const existing = await fetch(`${apiBase}?ref=${branch}`, {headers});
+      if (existing.ok) { const d = await existing.json(); sha = d.sha; }
+    } catch {}
+
+    const data = {
+      restaurant: {
+        name: "Family Time Berat",
+        tagline_en: "Where every meal becomes a memory",
+        tagline_sq: "Aty ku çdo vakt bëhet kujtim",
+        phone: "069 73 13 131",
+        whatsapp: "+355697313131",
+        address_en: "Rruga Antipatrea, Berat, Albania",
+        address_sq: "Rruga Antipatrea, Berat, Shqipëri",
+        hours_en: "Every day · 10:00 – 23:00",
+        hours_sq: "Çdo ditë · 10:00 – 23:00",
+        mapsUrl: "https://maps.app.goo.gl/pwQy4R2UGmTRodav9"
+      },
+      categories: MENU.map(c => { const {_open, ...rest} = c; return rest; })
+    };
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+    const body = {message: `Update menu via admin panel — ${new Date().toLocaleString()}`, content, branch};
+    if (sha) body.sha = sha;
+
+    const res = await fetch(apiBase, {
+      method: 'PUT', headers: {...headers, 'Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) { const e = await res.json(); throw new Error(e.message || res.statusText); }
+    toast('Pushed to GitHub! Site will update in ~60 seconds.', 'ok');
+    document.getElementById('ghModal').classList.remove('on');
+  } catch (err) {
+    toast('GitHub push failed: ' + err.message, 'err');
+  } finally {
+    btn.textContent = 'Push to GitHub'; btn.disabled = false;
+  }
+}
+
+// Restore GH settings
+['user','repo','branch','path'].forEach(k => {
+  const v = localStorage.getItem('ft-gh-' + k);
+  if (v) { const el = document.getElementById('gh-' + k); if (el) el.value = v; }
+});
+
+// ── Toast ──
+function toast(msg, type) {
+  const area = document.getElementById('toastArea');
+  const el = document.createElement('div');
+  el.className = `toast-item ${type}`;
+  el.textContent = msg;
+  area.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+</script>
+</body>
+</html>

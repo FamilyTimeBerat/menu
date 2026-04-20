@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d3d26">
+<title>Family Time Berat · Menu</title>
+<meta name="description" content="Family Time Berat — traditional Albanian kitchen, pizza, fresh seafood, grill & bar in Berat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --g:   #0d3d26;
+  --gd:  #061e12;
+  --gm:  #144f31;
+  --gs:  #a8c8b6;
+  --au:  #c9943a;
+  --al:  #e6b558;
+  --cr:  #faf8f3;
+  --c2:  #f0ebe0;
+  --ink: #1c1c19;
+  --mt:  #8a857c;
+  --br:  rgba(13,61,38,.12);
+  --sh:  0 24px 64px -24px rgba(6,30,18,.4);
+  --r:   14px;
+  --ez:  cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+html.no-scroll,html.no-scroll body{overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cr);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:0;padding:0}
+strong{font-weight:600}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;z-index:900;background:var(--gd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:opacity .8s var(--ez),visibility .8s var(--ez)}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.ld-name{font-family:'Great Vibes',cursive;font-size:clamp(2.4rem,7vw,3.8rem);color:var(--au);animation:ldIn 1.5s var(--ez) .1s both}
+.ld-sub{font-size:.6rem;letter-spacing:8px;text-transform:uppercase;color:rgba(250,248,243,.55);margin-top:10px;animation:ldIn 1.5s var(--ez) .25s both}
+.ld-line{width:0;height:1px;background:var(--au);margin-top:22px;animation:ldBar 1.2s var(--ez) .5s both}
+@keyframes ldIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ldBar{to{width:90px}}
+
+/* ── TOPBAR ── */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s var(--ez),border-color .4s var(--ez);border-bottom:1px solid transparent}
+#topbar.sc{background:rgba(250,248,243,.9);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom-color:var(--br)}
+.tb-inner{max-width:1320px;margin:0 auto;padding:0 28px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.tb-brand{font-family:'Great Vibes',cursive;font-size:2rem;color:#fff;transition:color .4s var(--ez)}
+#topbar.sc .tb-brand{color:var(--g)}
+.tb-right{display:flex;align-items:center;gap:16px}
+.lang-wrap{display:flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:3px;gap:2px;transition:all .4s var(--ez)}
+#topbar.sc .lang-wrap{background:rgba(13,61,38,.07);border-color:var(--br)}
+.lang-wrap button{padding:5px 14px;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.8);transition:all .25s var(--ez)}
+#topbar.sc .lang-wrap button{color:var(--mt)}
+.lang-wrap button.on{background:var(--au);color:var(--gd)!important;box-shadow:0 4px 12px rgba(201,148,58,.35)}
+
+/* ── HERO ── */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 90px;color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg video,.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg video{opacity:.52;filter:saturate(1.1)}
+.hero-bg img{opacity:.42;object-position:center 25%}
+.hero-ov{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,30,18,.6) 0%,rgba(6,30,18,.2) 45%,rgba(6,30,18,.75) 100%)}
+.hero-ov::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(201,148,58,.1),transparent 65%)}
+
+.h-kicker{font-size:.66rem;letter-spacing:7px;text-transform:uppercase;color:var(--al);margin-bottom:22px;animation:fuA 1s var(--ez) 1.3s both}
+.h-kicker::before,.h-kicker::after{content:'';display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:middle;margin:0 11px 2px}
+.hero h1{font-family:'Great Vibes',cursive;font-size:clamp(4.5rem,13vw,9.5rem);line-height:.9;font-weight:400;text-shadow:0 6px 50px rgba(0,0,0,.3);animation:fuA 1.2s var(--ez) 1.45s both}
+.h-sub{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(1rem,2.4vw,1.35rem);color:rgba(250,248,243,.85);margin-top:26px;animation:fuA 1s var(--ez) 1.7s both}
+.h-div{width:1px;height:62px;background:linear-gradient(var(--au),transparent);margin:38px auto 26px;animation:divG 1s var(--ez) 1.9s both}
+.h-info{font-size:.8rem;letter-spacing:1.5px;color:rgba(250,248,243,.68);animation:fuA 1s var(--ez) 2.05s both}
+.h-info p{margin:3px 0}
+.h-cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:fuA 1s var(--ez) 2.2s both}
+.btn-g{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;background:var(--au);color:var(--gd);border-radius:100px;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:all .3s var(--ez);box-shadow:0 10px 32px -8px rgba(201,148,58,.55)}
+.btn-g:hover{background:var(--al);transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(201,148,58,.6)}
+.btn-o{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:100px;font-size:.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;backdrop-filter:blur(8px);transition:all .3s var(--ez)}
+.btn-o:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn-o svg,.btn-g svg{width:15px;height:15px;flex-shrink:0}
+.h-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.6rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.45);animation:pulse 2.5s ease-in-out infinite,fuA 1s var(--ez) 2.5s both}
+.h-scroll::after{content:'';display:block;width:1px;height:28px;background:linear-gradient(var(--au),transparent);margin:9px auto 0}
+@keyframes fuA{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes divG{from{height:0;opacity:0}to{height:62px;opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:.9}}
+
+/* ── CATEGORY NAV ── */
+.cat-nav-bar{position:sticky;top:68px;z-index:50;background:var(--cr);border-bottom:1px solid var(--br);box-shadow:0 1px 12px rgba(13,61,38,.06)}
+.cat-nav-inner{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+.cat-nav-inner::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:15px 18px;font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mt);border-bottom:2px solid transparent;transition:all .25s var(--ez);white-space:nowrap}
+.cat-pill:hover{color:var(--g)}
+.cat-pill.on{color:var(--g);border-bottom-color:var(--au)}
+
+/* ── MENU ── */
+.menu-wrap{max-width:1320px;margin:0 auto}
+.cat-sec{padding-bottom:56px}
+
+.cat-banner{aspect-ratio:16/5;overflow:hidden;position:relative}
+@media(max-width:600px){.cat-banner{aspect-ratio:16/7}}
+.cat-banner img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ez)}
+.cat-banner:hover img{transform:scale(1.04)}
+.cat-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,30,18,.62) 0%,rgba(6,30,18,.1) 58%)}
+.banner-lbl{position:absolute;left:40px;bottom:26px;z-index:2;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.7rem);color:var(--al);letter-spacing:2px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.banner-lbl::before{content:'— '}
+@media(max-width:600px){.banner-lbl{left:20px;bottom:16px}}
+
+.cat-head{padding:40px 44px 24px;display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--br)}
+.cat-num{font-family:'Fraunces',serif;font-size:.72rem;color:var(--au);letter-spacing:2px;font-weight:400}
+.cat-title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.5rem,2.8vw,2rem);letter-spacing:-.3px;color:var(--ink)}
+@media(max-width:600px){.cat-head{padding:28px 20px 18px}.items-wrap{padding:0 20px}}
+
+.items-wrap{padding:0 44px}
+.menu-item{display:flex;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--br);cursor:pointer;transition:background .2s,padding .2s,margin .2s;border-radius:8px}
+.menu-item:last-child{border-bottom:0}
+.menu-item:hover{background:rgba(13,61,38,.04);padding:17px 14px;margin:0 -14px}
+.item-info{flex:1;min-width:0;padding-right:8px}
+.item-name{font-family:'Fraunces',serif;font-weight:500;font-size:1rem;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item-badge{font-size:.58rem;font-family:'Inter',sans-serif;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--au);border:1px solid var(--au);padding:2px 8px;border-radius:100px;white-space:nowrap}
+.item-desc{font-size:.8rem;color:var(--mt);margin-top:4px;font-style:italic;line-height:1.5}
+.item-dots{flex:1;border-bottom:1px dotted rgba(13,61,38,.2);margin:0 14px;min-width:16px;align-self:flex-end;margin-bottom:7px}
+.item-price{font-family:'Fraunces',serif;font-weight:600;font-size:1rem;color:var(--g);white-space:nowrap}
+.item-price .u{font-family:'Inter',sans-serif;font-weight:400;font-size:.7rem;color:var(--mt);margin-left:2px}
+
+/* ── GALLERY ── */
+.gallery{background:var(--gd);padding:88px 0 0;overflow:hidden}
+.gallery .sec-head{text-align:center;padding:0 24px 52px;color:var(--cr)}
+.sec-kicker{font-size:.65rem;letter-spacing:7px;text-transform:uppercase;color:var(--au);display:block;margin-bottom:12px}
+.sec-kicker::before,.sec-kicker::after{content:'';display:inline-block;width:16px;height:1px;background:var(--au);vertical-align:middle;margin:0 10px 2px}
+.sec-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;color:var(--cr)}
+.sec-title em{font-style:italic;color:var(--al)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:300px 260px;gap:3px}
+.gal-tile{overflow:hidden;position:relative;cursor:pointer}
+.gal-tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ez)}
+.gal-tile:hover img{transform:scale(1.07)}
+.gal-tile.w2{grid-column:span 2}
+.gal-tile::after{content:attr(data-label);position:absolute;inset:0;background:linear-gradient(to top,rgba(6,30,18,.72),transparent 55%);display:flex;align-items:flex-end;padding:20px 22px;color:rgba(250,248,243,.78);font-size:.67rem;letter-spacing:3px;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.gal-tile:hover::after{opacity:1}
+@media(max-width:768px){.gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gal-tile{aspect-ratio:4/3}.gal-tile.w2{grid-column:span 2;aspect-ratio:16/7}}
+@media(max-width:440px){.gal-grid{grid-template-columns:1fr}.gal-tile,.gal-tile.w2{grid-column:span 1;aspect-ratio:16/9}}
+
+/* ── CONTACT ── */
+.contact{background:var(--c2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.cnt-img{overflow:hidden}
+.cnt-img img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+@media(max-width:820px){.cnt-img{aspect-ratio:16/9}}
+.cnt-body{padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:820px){.cnt-body{padding:44px 24px}}
+.cnt-kicker{font-size:.65rem;letter-spacing:7px;text-transform:uppercase;color:var(--au);display:block;margin-bottom:12px}
+.cnt-kicker::before,.cnt-kicker::after{content:'';display:inline-block;width:14px;height:1px;background:var(--au);vertical-align:middle;margin:0 9px 2px}
+.cnt-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.8rem,3.5vw,2.4rem);line-height:1.15;margin-bottom:40px}
+.cnt-title em{font-style:italic;color:var(--g)}
+.cnt-rows{display:flex;flex-direction:column;gap:22px;margin-bottom:36px}
+.cnt-row{display:flex;align-items:flex-start;gap:15px}
+.cnt-ic{width:42px;height:42px;border-radius:50%;background:rgba(13,61,38,.09);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cnt-ic svg{width:17px;height:17px;stroke:var(--g);fill:none;stroke-width:2}
+.cnt-lbl{font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--mt);margin-bottom:3px}
+.cnt-val{font-weight:500;font-size:.95rem}
+.cnt-val a{color:inherit}
+.cnt-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn-dg{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:1.5px solid var(--g);color:var(--g);border-radius:100px;font-size:.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:all .3s var(--ez)}
+.btn-dg:hover{background:var(--g);color:var(--cr)}
+.btn-dg svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ── FOOTER ── */
+footer{background:var(--gd);text-align:center;padding:44px 24px}
+.foot-brand{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--au);margin-bottom:8px}
+footer small{font-size:.68rem;letter-spacing:2px;color:rgba(250,248,243,.45)}
+
+/* ── MODAL ── */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(6,30,18,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal-card{background:var(--cr);border-radius:var(--r);max-width:500px;width:100%;overflow:hidden;position:relative;animation:mIn .35s var(--ez)}
+@keyframes mIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.modal-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(13,61,38,.1);display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:2}
+.modal-x:hover{background:rgba(13,61,38,.2)}
+.modal-x svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.5;fill:none}
+.modal-img{aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--gm),var(--gd))}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:28px 28px 34px}
+.modal-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;margin-bottom:6px}
+.modal-price{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;color:var(--g);margin-bottom:12px}
+.modal-price .u{font-size:.75rem;font-weight:400;color:var(--mt);font-family:'Inter',sans-serif;margin-left:2px}
+.modal-desc{font-size:.88rem;color:var(--mt);line-height:1.65;font-style:italic}
+
+/* ── FADE-IN ── */
+.fi{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ez),transform .7s var(--ez)}
+.fi.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-name">Family Time Berat</div>
+  <div class="ld-sub">Berat · Albania</div>
+  <div class="ld-line"></div>
+</div>
+
+<!-- TOPBAR -->
+<nav id="topbar">
+  <div class="tb-inner">
+    <div class="tb-brand">Family Time</div>
+    <div class="tb-right">
+      <div class="lang-wrap" id="langWrap">
+        <button data-l="en" class="on">EN</button>
+        <button data-l="sq">SQ</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <video autoplay muted loop playsinline poster="Gemini_Generated_Image_4ek5vh4ek5vh4ek5.png" id="heroVid">
+      <source src="Restaurant_Video_Generation.mp4" type="video/mp4">
+    </video>
+    <img src="Gemini_Generated_Image_4ek5vh4ek5vh4ek5.png" alt="Family Time Berat" id="heroBg" style="display:none">
+  </div>
+  <div class="hero-ov"></div>
+  <div class="h-kicker" data-i="hk">Traditional Albanian Kitchen</div>
+  <h1>Family Time Berat</h1>
+  <p class="h-sub" data-i="tl">Where every meal becomes a memory</p>
+  <div class="h-div"></div>
+  <div class="h-info">
+    <p>Rruga Antipatrea, Berat · 069 73 13 131</p>
+    <p data-i="hr">Every day · 10:00 – 23:00</p>
+  </div>
+  <div class="h-cta">
+    <a href="#menu" class="btn-g" data-i="cm">Explore Menu</a>
+    <a href="https://maps.app.goo.gl/pwQy4R2UGmTRodav9" target="_blank" rel="noopener" class="btn-o">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span data-i="dir">Directions</span>
+    </a>
+  </div>
+  <div class="h-scroll" data-i="sc">Scroll</div>
+</section>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav-bar" id="catBar">
+  <div class="cat-nav-inner" id="catNav"></div>
+</div>
+
+<!-- MENU -->
+<main id="menu">
+  <div class="menu-wrap" id="menuRoot"></div>
+</main>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="sec-head fi">
+    <span class="sec-kicker" data-i="gk">Come In</span>
+    <h2 class="sec-title" data-ih="gt">The <em>atmosphere</em></h2>
+  </div>
+  <div class="gal-grid">
+    <div class="gal-tile w2" data-label="Family Time Berat">
+      <img src="Gemini_Generated_Image_4ek5vh4ek5vh4ek5.png" alt="Restaurant" loading="lazy">
+    </div>
+    <div class="gal-tile" data-label="Seafood">
+      <img src="Gemini_Generated_Image_xkun7gxkun7gxkun.png" alt="Seafood" loading="lazy">
+    </div>
+    <div class="gal-tile w2" data-label="Seafood Pasta">
+      <img src="Gemini_Generated_Image_x7xxcjx7xxcjx7xx.png" alt="Seafood Pasta" loading="lazy">
+    </div>
+    <div class="gal-tile" data-label="Fresh Fish">
+      <img src="Gemini_Generated_Image_k06r6hk06r6hk06r.png" alt="Fresh Fish" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="cnt-img">
+      <img src="IMG_1001.jpg" alt="Family Time Berat outdoor view" loading="lazy">
+    </div>
+    <div class="cnt-body fi">
+      <span class="cnt-kicker" data-i="ck">Find Us</span>
+      <h2 class="cnt-title" data-ih="ct">Come sit with <em>family</em></h2>
+      <div class="cnt-rows">
+        <div class="cnt-row">
+          <div class="cnt-ic">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="cnt-lbl" data-i="la">Address</div>
+            <div class="cnt-val" data-i="addr">Rruga Antipatrea, Berat, Albania</div>
+          </div>
+        </div>
+        <div class="cnt-row">
+          <div class="cnt-ic">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.13 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.07 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="cnt-lbl" data-i="lp">Phone</div>
+            <div class="cnt-val"><a href="tel:+355697313131">069 73 13 131</a></div>
+          </div>
+        </div>
+        <div class="cnt-row">
+          <div class="cnt-ic">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="cnt-lbl" data-i="lh">Hours</div>
+            <div class="cnt-val" data-i="hl">Every day · 10:00 – 23:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="cnt-ctas">
+        <a href="https://wa.me/355697313131" target="_blank" rel="noopener" class="btn-g">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M20.5 3.5A11 11 0 0 0 3.3 17L2 22l5.2-1.4A11 11 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.2.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-3-.3-.4.3-.4.8-1.3.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://maps.app.goo.gl/pwQy4R2UGmTRodav9" target="_blank" rel="noopener" class="btn-dg">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-i="dir">Directions</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-brand">Family Time Berat</div>
+  <small>&copy; <span id="yr"></span> · <span data-i="rg">All rights reserved</span></small>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-x" id="modalX" aria-label="Close">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-img" id="mImg"></div>
+    <div class="modal-body">
+      <div class="modal-name" id="mName"></div>
+      <div class="modal-price" id="mPrice"></div>
+      <p class="modal-desc" id="mDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Safety net in its own script so a parse error in the main block can't stop it -->
+<script>
+(function() {
+  var tid = setTimeout(function() {
+    var l = document.getElementById('loader');
+    if (l) { l.style.opacity = '0'; l.style.visibility = 'hidden'; }
+  }, 5000);
+  window.__loaderTimer = tid;
+})();
+</script>
+
+<script>
+const TR = {
+  hk:   {en:'Traditional Albanian Kitchen', sq:'Kuzhinë Tradicionale Shqiptare'},
+  tl:   {en:'Where every meal becomes a memory', sq:'Aty ku çdo vakt bëhet kujtim'},
+  hr:   {en:'Every day · 10:00 – 23:00', sq:'Çdo ditë · 10:00 – 23:00'},
+  cm:   {en:'Explore Menu', sq:'Shiko Menunë'},
+  dir:  {en:'Directions', sq:'Drejtimet'},
+  sc:   {en:'Scroll', sq:'Zbrit'},
+  gk:   {en:'Come In', sq:'Hyni Brenda'},
+  gt:   {en:'The <em>atmosphere</em>', sq:'Atmosfera'},
+  ck:   {en:'Find Us', sq:'Na Gjeni'},
+  ct:   {en:'Come sit with <em>family</em>', sq:'Ulu me <em>familjen</em>'},
+  la:   {en:'Address', sq:'Adresa'},
+  lp:   {en:'Phone', sq:'Telefon'},
+  lh:   {en:'Hours', sq:'Orari'},
+  hl:   {en:'Every day · 10:00 – 23:00', sq:'Çdo ditë · 10:00 – 23:00'},
+  addr: {en:'Rruga Antipatrea, Berat, Albania', sq:'Rruga Antipatrea, Berat, Shqipëri'},
+  rg:   {en:'All rights reserved', sq:'Të gjitha të drejtat e rezervuara'},
+  sp:   {en:"Chef's Pick", sq:'Specialitet'},
+  nt:   {en:'Served with your choice of sides.', sq:'Servirur me anët sipas dëshirës.'},
+};
+
+// Fallback menu (used if menu.json fails to load)
+const FALLBACK = {"categories":[{"id":"antipasta","title":{"en":"Antipasta","sq":"Antipasta"},"image":"Gemini_Generated_Image_tgl2hktgl2hktgl2.png","items":[{"id":"brusketa","name":{"en":"Bruschetta Mix","sq":"Brusketa Mix"},"desc":{"en":"Assorted bruschetta with tomato, olive & cheese toppings.","sq":"Brusketa të përziera me domate, ullinj e djathë."},"price":200},{"id":"djathe-furre","name":{"en":"Baked Cheese","sq":"Djathë Furre"},"desc":{"en":"Local white cheese baked golden with herbs.","sq":"Djathë i bardhë lokal i pjekur me erëza."},"price":350},{"id":"djathe-dhie","name":{"en":"Goat Cheese","sq":"Djathë Dhie"},"desc":{"en":"Aged goat cheese, served with bread.","sq":"Djathë dhie i vjetëruar, servirur me bukë."},"price":400},{"id":"kackavall","name":{"en":"Kashkaval Cheese","sq":"Djathë Kaçkavall"},"price":300},{"id":"salce-kosi","name":{"en":"Yogurt Sauce","sq":"Salcë Kosi"},"desc":{"en":"Creamy yogurt sauce with garlic & cucumber.","sq":"Salcë kosi me hudhër dhe kastravec."},"price":250},{"id":"fergese","name":{"en":"Fërgesë","sq":"Fërgesë"},"desc":{"en":"Traditional Albanian peppers, tomato & cheese stew.","sq":"Speca, domate dhe djathë — pjata tradicionale."},"price":400,"special":true},{"id":"buke-ajke","name":{"en":"Cornbread with Fresh Cream","sq":"Bukë Misri me Ajkë"},"desc":{"en":"Warm cornbread with mountain cream.","sq":"Bukë misri e ngrohtë me ajkë mali."},"price":300},{"id":"ullinj","name":{"en":"Olives","sq":"Ullinj"},"price":200},{"id":"patate","name":{"en":"French Fries","sq":"Patate të Skuqura"},"price":300},{"id":"proshute-mix","name":{"en":"Cheese & Prosciutto Mix","sq":"Djathë & Proshutë Mix"},"desc":{"en":"Board of Albanian cured meats and cheeses.","sq":"Tabaka me mishra të tharë dhe djathëra."},"price":1000,"special":true},{"id":"qofte-salce","name":{"en":"Meatballs in Sauce","sq":"Qofte me Salcë"},"price":400},{"id":"turshi","name":{"en":"Pickles","sq":"Turshi"},"price":200}]},{"id":"sallata","title":{"en":"Salads","sq":"Sallata"},"image":"Gemini_Generated_Image_rojowxrojowxrojo.png","items":[{"id":"s-jeshile","name":{"en":"Green Salad","sq":"Sallatë Jeshile"},"price":300},{"id":"s-rukola","name":{"en":"Arugula Salad","sq":"Sallatë Rukola"},"desc":{"en":"Arugula, parmesan & cherry tomato.","sq":"Rukola, parmixhan, domate qershi."},"price":450},{"id":"s-cezar","name":{"en":"Caesar Salad","sq":"Sallatë Cezar"},"price":500},{"id":"s-shef","name":{"en":"Chef's Salad","sq":"Sallatë Shef"},"desc":{"en":"House salad with prosciutto, egg & cheese.","sq":"Sallatë me proshutë, vezë dhe djathë."},"price":600},{"id":"s-greke","name":{"en":"Greek Salad","sq":"Sallatë Greke"},"price":350},{"id":"s-deti","name":{"en":"Seafood Salad","sq":"Sallatë Fruta Deti"},"desc":{"en":"Mixed seafood, lemon & herbs.","sq":"Fruta deti të përziera me limon dhe erëza."},"price":900,"special":true},{"id":"perime-zgare","name":{"en":"Grilled Vegetables","sq":"Perime Zgarë"},"price":500}]},{"id":"mains","title":{"en":"Main Courses","sq":"Kryesoret"},"image":"Gemini_Generated_Image_f4orz7f4orz7f4or.png","items":[{"id":"mish-mix","name":{"en":"Mixed Grill (1 person)","sq":"Mish Mix (1 person)"},"desc":{"en":"Our signature grilled platter — a little of everything.","sq":"Pjata jonë e zgarës — pak nga çdo gjë."},"price":1500,"special":true},{"id":"brinje-vici","name":{"en":"Oven-Baked Beef Ribs","sq":"Brinjë Vici në Furrë"},"desc":{"en":"Slow-roasted until falling off the bone.","sq":"Pjekur ngadalë derisa shkëputet nga kocka."},"price":1400},{"id":"mish-keci","name":{"en":"Goat Meat (1 kg)","sq":"Mish Keci (1 kg)"},"desc":{"en":"Whole portion, locally raised.","sq":"Porcion i plotë, nga rritja lokale."},"price":3200},{"id":"mish-qingji-1kg","name":{"en":"Lamb (1 kg)","sq":"Mish Qingji (1 kg)"},"price":3000},{"id":"mish-qingji-400","name":{"en":"Lamb (400 g)","sq":"Mish Qingji (400 g)"},"price":1400},{"id":"fileto-vici","name":{"en":"Veal Fillet","sq":"Fileto Vici"},"price":1400},{"id":"fiorentina","name":{"en":"Fiorentina Steak","sq":"Fiorentina"},"desc":{"en":"Classic Tuscan-style bone-in steak.","sq":"Biftek klasik toskan me kockë."},"price":1400,"special":true},{"id":"biftek-vici","name":{"en":"Beef Steak","sq":"Biftek Vici"},"price":900},{"id":"fileto-pule","name":{"en":"Chicken Fillet","sq":"Fileto Pule"},"price":650},{"id":"paidhaqe","name":{"en":"Pork Ribs","sq":"Paidhaqe Gici"},"price":700},{"id":"berxolle","name":{"en":"Pork Chop","sq":"Bërxollë Gici"},"price":700},{"id":"qofte-shefi","name":{"en":"Chef's Meatballs","sq":"Qofte Shefi"},"price":250},{"id":"biftek-vienez","name":{"en":"Viennese Schnitzel (1 pc)","sq":"Biftek Vienez (1 copë)"},"price":700},{"id":"zog-fshati","name":{"en":"Village Chicken","sq":"Zog Fshati"},"desc":{"en":"Free-range, slow-cooked.","sq":"Pulë fshati e gatuar ngadalë."},"price":1800},{"id":"kapoch-deti","name":{"en":"Turkey (pre-order)","sq":"Kapoç Deti (me porosi)"},"desc":{"en":"Per portion · please call ahead.","sq":"Për racion · ju lutemi na telefononi."},"price":1500}]},{"id":"pizza","title":{"en":"Pizza","sq":"Pica"},"image":"Gemini_Generated_Image_art2uart2uart2ua.png","items":[{"id":"p-margherita","name":{"en":"Margherita","sq":"Margarita"},"desc":{"en":"Tomato sauce, mozzarella.","sq":"Salcë domate, djathë."},"price":500},{"id":"p-proshute","name":{"en":"Prosciutto","sq":"Proshutë"},"desc":{"en":"Sauce, cheese, prosciutto.","sq":"Salcë, djathë, proshutë."},"price":550},{"id":"p-proshute-sallam","name":{"en":"Prosciutto & Salami","sq":"Proshutë, Sallam"},"price":550},{"id":"p-proshute-kerp","name":{"en":"Prosciutto & Mushrooms","sq":"Proshutë, Kërpudha"},"price":550},{"id":"p-sallam","name":{"en":"Salami","sq":"Sallam"},"price":550},{"id":"p-sallam-kerp","name":{"en":"Salami & Mushrooms","sq":"Sallam, Kërpudha"},"price":550},{"id":"p-kerpudha","name":{"en":"Mushrooms","sq":"Kërpudha"},"price":550},{"id":"p-ton","name":{"en":"Tuna","sq":"Ton"},"desc":{"en":"Sauce, cheese, tuna, onion, capers.","sq":"Salcë, djathë, ton, qepë, kapers."},"price":600},{"id":"p-ton-kerp","name":{"en":"Tuna & Mushrooms","sq":"Ton, Kërpudha"},"price":650},{"id":"p-vegjetariane","name":{"en":"Vegetarian","sq":"Vegjetariane"},"desc":{"en":"Mushrooms, tomato, peppers, olives.","sq":"Kërpudha, domate, speca, ullinj."},"price":500},{"id":"p-kapricoza","name":{"en":"Capricciosa","sq":"Kapricoza"},"desc":{"en":"Mushrooms, prosciutto, salami, olives.","sq":"Kërpudha, proshutë, sallam, ullinj."},"price":600},{"id":"p-4stinet","name":{"en":"Four Seasons","sq":"4 Stinët"},"desc":{"en":"Prosciutto, salami, mushrooms, olives, tuna.","sq":"Proshutë, sallam, kërpudha, ullinj, ton."},"price":600},{"id":"p-4djathera","name":{"en":"Four Cheeses","sq":"4 Djatherat"},"price":600},{"id":"p-diavola","name":{"en":"Diavola","sq":"Diavola"},"desc":{"en":"Spicy salami.","sq":"Sallam pikant."},"price":600},{"id":"p-rusti","name":{"en":"Rustic Chicken","sq":"Rusti Kana"},"desc":{"en":"Prosciutto, peppers, mixed cheeses.","sq":"Proshutë, speca, djathëra mikse."},"price":600},{"id":"p-mikse","name":{"en":"Mixed","sq":"Mikse"},"desc":{"en":"Prosciutto, salami, peppers, onion, tuna.","sq":"Proshutë, sallam, speca, qepë, ton."},"price":600},{"id":"p-mikse-fam","name":{"en":"Mixed · Family Size","sq":"Mikse Familjare"},"price":900},{"id":"p-ft","name":{"en":"Family Time","sq":"Family Time"},"desc":{"en":"Our signature pie.","sq":"Pica e shtëpisë."},"price":650,"special":true},{"id":"p-ft-fam","name":{"en":"Family Time · Family Size","sq":"Family Time Familjare"},"price":1000,"special":true},{"id":"p-familjare","name":{"en":"House Family Size","sq":"Familjare"},"price":900}]},{"id":"seafood-anti","title":{"en":"Seafood · Starters","sq":"Antipasta Deti"},"image":"Gemini_Generated_Image_xkun7gxkun7gxkun.png","items":[{"id":"mix-zgare","name":{"en":"Grill Mix","sq":"Mix Zgarë"},"price":1000},{"id":"friture-mix","name":{"en":"Mixed Fried Platter","sq":"Frituriere Mix"},"price":1000},{"id":"k-zgare","name":{"en":"Grilled Shrimp","sq":"Karkalec Zgarë"},"price":1000},{"id":"k-friture","name":{"en":"Fried Shrimp","sq":"Karkalec Friturë"},"price":1000},{"id":"k-pana","name":{"en":"Shrimp in Pan","sq":"Karkaleca Pana"},"price":700},{"id":"k-salce","name":{"en":"Shrimp in Sauce","sq":"Karkaleca në Salcë"},"price":700},{"id":"k-kripe","name":{"en":"Shrimp in Salt","sq":"Karkaleca në Kripë"},"price":700},{"id":"okt-tave","name":{"en":"Octopus Stew","sq":"Oktapod Tavë"},"price":1000},{"id":"okt-zgare","name":{"en":"Grilled Octopus","sq":"Oktapod Zgarë"},"price":1000},{"id":"kal-friture","name":{"en":"Fried Squid","sq":"Kallamar Friturë"},"price":1000},{"id":"kal-salce","name":{"en":"Squid in Sauce","sq":"Kallamare me Salcë"},"price":1000}]},{"id":"krudo","title":{"en":"Crudo · Raw","sq":"Krudo"},"image":"Gemini_Generated_Image_gqyl7sgqyl7sgqyl.png","items":[{"id":"kr-tiger","name":{"en":"Tiger Shrimp (100 g)","sq":"Karkalec Tiger (100 g)"},"price":700},{"id":"kr-viola","name":{"en":"Viola Shrimp (100 g)","sq":"Karkalec Viola (100 g)"},"price":800},{"id":"kr-okt","name":{"en":"Octopus Carpaccio","sq":"Karpaço Oktapodi"},"price":900},{"id":"kr-levrek","name":{"en":"Sea Bass Carpaccio","sq":"Karpaço Levreku"},"price":1200},{"id":"kr-tartar","name":{"en":"Salmon Tartare","sq":"Tartar Salmoni"},"price":900},{"id":"kr-acuge","name":{"en":"Anchovy","sq":"Açuge"},"price":400},{"id":"kr-mix-2","name":{"en":"Crudo Mix · 2 persons","sq":"Krudo Mix · 2 persona"},"desc":{"en":"Chef-selected raw seafood platter.","sq":"Pjata me fruta deti të papjekura, zgjedhur nga shefi."},"price":1400,"special":true},{"id":"kr-mix-4","name":{"en":"Crudo Mix · 4 persons","sq":"Krudo Mix · 4 persona"},"price":2800,"special":true}]},{"id":"pasta-deti","title":{"en":"Seafood Pasta & Risotto","sq":"Pasta & Rizoto Deti"},"image":"Gemini_Generated_Image_x7xxcjx7xxcjx7xx.png","items":[{"id":"supe-peshku","name":{"en":"Fish Soup","sq":"Supë Peshku"},"price":300},{"id":"paccheri-deti","name":{"en":"Paccheri with Seafood","sq":"Paccheri me Fruta Deti"},"price":700},{"id":"paccheri-k","name":{"en":"Paccheri with Shrimp","sq":"Paccheri Karkalec"},"price":700},{"id":"tag-deti","name":{"en":"Tagliatelle with Seafood","sq":"Tagliatelle Fruta Deti"},"price":700},{"id":"rav-salmon","name":{"en":"Salmon Ravioli","sq":"Ravioli Salmon"},"price":700},{"id":"lin-deti","name":{"en":"Linguine with Seafood","sq":"Linguini Fruta Deti"},"price":600},{"id":"lin-kk","name":{"en":"Linguine · Shrimp & Zucchini","sq":"Linguini Karkalec-Kungull"},"price":600},{"id":"riz-deti","name":{"en":"Seafood Risotto","sq":"Rizoto Fruta Deti"},"price":600},{"id":"riz-k","name":{"en":"Shrimp Risotto","sq":"Rizoto Karkaleca"},"price":600},{"id":"pene-pana","name":{"en":"Penne with Cream & Prosciutto","sq":"Pene Pana Proshutë"},"price":500}]},{"id":"peshk","title":{"en":"Fish","sq":"Peshk"},"image":"Gemini_Generated_Image_dtws50dtws50dtws.png","items":[{"id":"f-ton","name":{"en":"Tuna Fillet","sq":"Fileto Ton"},"price":1200},{"id":"f-salmon","name":{"en":"Salmon Fillet","sq":"Fileto Salmon"},"price":900},{"id":"f-levrek-1kg","name":{"en":"Oven-Baked Sea Bass (1 kg)","sq":"Levrek në Furrë (1 kg)"},"desc":{"en":"For sharing — baked with herbs & lemon.","sq":"Për të ndarë — pjekur me erëza dhe limon."},"price":2500,"special":true},{"id":"f-levrek-400","name":{"en":"Sea Bass (400 g)","sq":"Levrek (400 g)"},"price":800},{"id":"f-koce","name":{"en":"Gilt-Head Bream (500 g)","sq":"Koçe (500 g)"},"price":800},{"id":"f-merluc","name":{"en":"Hake","sq":"Merluc"},"price":900},{"id":"f-barbun","name":{"en":"Red Mullet","sq":"Barbun"},"price":900},{"id":"f-gjuze","name":{"en":"Sole","sq":"Gjuzë"},"price":1100},{"id":"f-sardele","name":{"en":"Sardines","sq":"Sardele"},"price":400}]},{"id":"drinks","title":{"en":"Drinks & Bar","sq":"Pije"},"image":"Gemini_Generated_Image_nemflsnemflsnemf.png","items":[{"id":"d-ekspres","name":{"en":"Espresso","sq":"Ekspres"},"price":80},{"id":"d-uje","name":{"en":"Water","sq":"Ujë"},"price":70},{"id":"d-freskuese","name":{"en":"Soft Drinks","sq":"Freskuese"},"price":200},{"id":"d-milk","name":{"en":"Milkshake","sq":"Milkshake"},"price":300},{"id":"d-fredo","name":{"en":"Freddo Cappuccino","sq":"Fredo Kapuçino"},"price":150},{"id":"d-b52","name":{"en":"B-52","sq":"B-52"},"price":200},{"id":"d-redbull","name":{"en":"Red Bull","sq":"Red Bull"},"price":330},{"id":"d-heineken","name":{"en":"Heineken","sq":"Heineken"},"price":300},{"id":"d-corona","name":{"en":"Corona","sq":"Corona"},"price":400},{"id":"d-elbar","name":{"en":"Elbar","sq":"Elbar"},"price":200},{"id":"d-peroni","name":{"en":"Peroni","sq":"Peroni"},"price":230},{"id":"d-paulaner","name":{"en":"Paulaner","sq":"Paulaner"},"price":400},{"id":"d-aperol","name":{"en":"Aperol Spritz","sq":"Aperol Spritz"},"price":500},{"id":"d-gin","name":{"en":"Gin Tonic","sq":"Gin Tonic"},"price":500},{"id":"d-vodka","name":{"en":"Vodka Red Bull","sq":"Vodka Red Bull"},"price":500},{"id":"d-mojito","name":{"en":"Mojito","sq":"Mojito"},"price":500}]}]};
+
+let lang = localStorage.getItem('ft-lang') || 'en';
+let CATS = [];
+
+// ── Top-level safety net — dismiss loader no matter what ──
+setTimeout(() => document.getElementById('loader')?.classList.add('done'), 4500);
+
+// ── Load menu ──
+async function loadMenu() {
+  if (location.protocol === 'file:') {
+    // fetch doesn't work on file:// — use embedded fallback immediately
+    CATS = FALLBACK.categories;
+    boot();
+    return;
+  }
+  try {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 4000);
+    const r = await fetch('menu.json?v=' + Date.now(), {signal: ctrl.signal});
+    clearTimeout(tid);
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    CATS = d.categories || d;
+  } catch {
+    CATS = FALLBACK.categories;
+  }
+  boot();
+}
+
+function dismissLoader() {
+  clearTimeout(window.__loaderTimer);
+  const l = document.getElementById('loader');
+  if (l) setTimeout(() => l.classList.add('done'), 1200);
+}
+
+function boot() {
+  // Dismiss loader first — before anything that could throw
+  dismissLoader();
+  try { applyLang(false); } catch(e) {}
+  try { renderNav(); } catch(e) {}
+  try { renderMenu(); } catch(e) {}
+  try { setupModal(); } catch(e) {}
+  try { setupScroll(); } catch(e) {}
+  try { setupIO(); } catch(e) {}
+  try { setupVideo(); } catch(e) {}
+  try { document.getElementById('yr').textContent = new Date().getFullYear(); } catch(e) {}
+}
+
+// ── i18n ──
+function applyLang(rerender) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const k = el.dataset.i; if (TR[k]) el.textContent = TR[k][lang];
+  });
+  document.querySelectorAll('[data-ih]').forEach(el => {
+    const k = el.dataset.ih; if (TR[k]) el.innerHTML = TR[k][lang];
+  });
+  document.querySelectorAll('#langWrap button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  if (rerender) { renderNav(); renderMenu(); }
+}
+
+document.getElementById('langWrap').addEventListener('click', e => {
+  const b = e.target.closest('button[data-l]');
+  if (!b) return;
+  lang = b.dataset.l;
+  localStorage.setItem('ft-lang', lang);
+  applyLang(true);
+});
+
+// ── Category nav ──
+function renderNav() {
+  document.getElementById('catNav').innerHTML = CATS.map(c =>
+    `<button class="cat-pill" data-t="${c.id}">${c.title[lang] || c.title.en}</button>`
+  ).join('');
+  document.querySelectorAll('.cat-pill').forEach(b => {
+    b.addEventListener('click', () =>
+      document.getElementById(b.dataset.t)?.scrollIntoView({behavior:'smooth',block:'start'})
+    );
+  });
+}
+
+// ── Menu ──
+function renderMenu() {
+  document.getElementById('menuRoot').innerHTML = CATS.map((cat, i) => {
+    const title = cat.title[lang] || cat.title.en;
+    const img = cat.image || '';
+    return `
+      <section class="cat-sec" id="${cat.id}">
+        ${img ? `<div class="cat-banner">
+          <img src="${img}" alt="${title}" loading="${i < 2 ? 'eager' : 'lazy'}" onerror="this.parentElement.style.display='none'">
+          <div class="banner-lbl">${title}</div>
+        </div>` : ''}
+        <div class="cat-head">
+          <span class="cat-num">${String(i+1).padStart(2,'0')} /</span>
+          <h2 class="cat-title">${title}</h2>
+        </div>
+        <div class="items-wrap">
+          ${cat.items.map((it, j) => {
+            const name = it.name[lang] || it.name.en;
+            const desc = it.desc ? (it.desc[lang] || it.desc.en) : '';
+            return `<div class="menu-item" data-id="${it.id}" style="transition-delay:${j*25}ms">
+              <div class="item-info">
+                <div class="item-name">${name}${it.special ? `<span class="item-badge">${TR.sp[lang]}</span>` : ''}</div>
+                ${desc ? `<div class="item-desc">${desc}</div>` : ''}
+              </div>
+              <div class="item-dots"></div>
+              <div class="item-price">${it.price.toLocaleString('en-US')}<span class="u"> ALL</span></div>
+            </div>`;
+          }).join('')}
+        </div>
+      </section>`;
+  }).join('');
+  document.querySelectorAll('.menu-item').forEach(el =>
+    el.addEventListener('click', () => openModal(el.dataset.id))
+  );
+}
+
+// ── Modal ──
+function findItem(id) {
+  for (const cat of CATS)
+    for (const it of cat.items)
+      if (it.id === id) return {it, cat};
+  return null;
+}
+
+function openModal(id) {
+  const found = findItem(id);
+  if (!found) return;
+  const {it, cat} = found;
+  const name = it.name[lang] || it.name.en;
+  const desc = it.desc ? (it.desc[lang] || it.desc.en) : '';
+  document.getElementById('mName').textContent = name;
+  document.getElementById('mPrice').innerHTML = `${it.price.toLocaleString('en-US')}<span class="u"> ALL</span>`;
+  document.getElementById('mDesc').textContent = desc || TR.nt[lang];
+  document.getElementById('mImg').innerHTML = cat.image
+    ? `<img src="${cat.image}" alt="${name}" loading="lazy">`
+    : '';
+  document.getElementById('modal').classList.add('on');
+  document.documentElement.classList.add('no-scroll');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('on');
+  document.documentElement.classList.remove('no-scroll');
+}
+
+function setupModal() {
+  document.getElementById('modalX').addEventListener('click', closeModal);
+  document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+
+// ── Scroll ──
+function setupScroll() {
+  const tb = document.getElementById('topbar');
+  window.addEventListener('scroll', () => tb.classList.toggle('sc', scrollY > 60), {passive:true});
+}
+
+// ── Intersection observer ──
+function setupIO() {
+  // Category nav active state
+  const io1 = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const pill = document.querySelector(`.cat-pill[data-t="${e.target.id}"]`);
+      if (!pill) return;
+      pill.classList.toggle('on', e.isIntersecting);
+      if (e.isIntersecting)
+        pill.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    });
+  }, {rootMargin:'-38% 0px -58% 0px'});
+  document.querySelectorAll('.cat-sec').forEach(el => io1.observe(el));
+
+  // Fade-in
+  const io2 = new IntersectionObserver(entries =>
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }),
+    {threshold: 0.08}
+  );
+  document.querySelectorAll('.fi').forEach(el => io2.observe(el));
+}
+
+// ── Video fallback ──
+function setupVideo() {
+  const vid = document.getElementById('heroVid');
+  const bg  = document.getElementById('heroBg');
+  if (!vid) return;
+  vid.addEventListener('error', () => { vid.style.display = 'none'; bg.style.display = 'block'; });
+  // If video can't play at all, show image
+  setTimeout(() => {
+    if (vid.paused && vid.readyState < 2) { vid.style.display = 'none'; bg.style.display = 'block'; }
+  }, 3000);
+}
+
+loadMenu();
+</script>
+</body>
+</html>
